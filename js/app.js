@@ -108,6 +108,15 @@
   addEventListener("resize", onScroll, { passive: true });
   addEventListener("load", onScroll);
 
+  /* Parallax suave do padrão marinho: o fundo "nada" mais devagar que o conteúdo */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rootStyle = document.documentElement.style;
+    let ticking = false;
+    const para = () => { rootStyle.setProperty("--py", (scrollY * 0.22).toFixed(1) + "px"); ticking = false; };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(para); } }, { passive: true });
+    para();
+  }
+
   /* ---------- Horário ---------- */
   const openState = () => {
     const now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();

@@ -29,3 +29,6 @@
 
 ## v2.2 — 2026-11-18
 - Logótipo oficial (tubarões em aguarela + Ribeirada) no cabeçalho, na carta e no rodapé; versão com letra branca para o azul-marinho.
+
+## v2.3 — 2026-11-28
+- Fundo com padrão marinho em aguarela (tubarões, polvos, caranguejos, lavagantes, mexilhões) no estilo do logótipo, com véu suave nas secções claras, tingido de azul-marinho nas escuras e parallax ao fazer scroll.

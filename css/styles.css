@@ -295,3 +295,20 @@ p { margin: 0 0 1.1em; }
 .ftr__brand img { display: block; width: min(460px, 80vw); height: auto; }
 @media (max-width: 900px) { .hdr__logoimg { height: 52px; } }
 @media (max-width: 560px) { .hdr__logoimg { height: 46px; } }
+
+/* ================= FUNDO: padrão marinho em aguarela (com parallax suave) ================= */
+:root { --pat: url("../img/patron-mar.webp?v=2.3"); --pat-size: 560px; --py: 0px; }
+/* Secções claras: padrão com véu cor de pedra por cima para o texto ler-se bem */
+.split--stone .split__txt, .info__txt, .faq {
+  background: linear-gradient(rgb(247 245 241 / .87), rgb(247 245 241 / .87)), var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--stone);
+}
+.quotes { background: linear-gradient(rgb(230 238 252 / .86), rgb(230 238 252 / .86)), var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--ice); }
+/* A carta (papel): muito subtil */
+.carta__card { background: linear-gradient(rgb(247 245 241 / .93), rgb(247 245 241 / .93)), var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--stone); }
+/* Secções azul-marinho: o mesmo padrão "tingido" de azul-marinho */
+.split--navy .split__txt, .book, .carta {
+  background: var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--navy);
+  background-blend-mode: multiply;
+}
+@media (max-width: 560px) { :root { --pat-size: 380px; } }
+@media (prefers-reduced-motion: reduce) { :root { --py: 0px !important; } }
