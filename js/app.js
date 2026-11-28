@@ -18,7 +18,7 @@
       s1T: "O melhor marisco de Odivelas, desde 2001", s1P: "Há mais de vinte anos que servimos a Ribeirada com marisco fresco, escolhido vivo no nosso viveiro, e a cozinha portuguesa que se come em casa. Uma casa de família, onde se vem celebrar, partilhar e voltar.",
       s2T: "Do viveiro para a mesa", s2P: "Lavagante azul, santola, sapateira e carabineiro: escolhe-se vivo, coze-se na hora e serve-se simples, como deve ser. Ao peso, ao preço do dia.",
       s3T: "Uma adega à altura do mar", s3P: "Garrafeira climatizada com vinhos portugueses escolhidos para acompanhar marisco, peixe e os pratos de tacho da casa. Peça a nossa sugestão.",
-      h2: "A Carta", cartaSub: "Do viveiro para a mesa · Desde 2001", fav: "Mais pedido", vivo: "Vivo", special: "Sugestão da Casa",
+      h2: "Menu da Ribeirada", cartaSub: "Do viveiro para a mesa · Desde 2001", openMenu: "Abrir o Menu", menuHint: "Uma página, sem scroll. Aproxime com os dedos para ver melhor.", zoomTip: "Aproxime com dois dedos · toque duas vezes para ampliar", fav: "Mais pedido", vivo: "Vivo", special: "Sugestão da Casa",
       demoPrices: "Preços indicativos nesta proposta — a confirmar com a casa. Informe-nos de alergias ou intolerâncias.",
       reviews: "críticas Google", h7: "Reservas", p7: "Escolha o dia e a hora. Ao fim de semana a sala enche — reserve com antecedência.", orCall: "Ou ligue-nos:",
       fDate: "Dia", fTime: "Hora", fPeople: "Pessoas", fName: "Nome", fNote: "Observações (opcional)", fNotePh: "Aniversário, cadeira de bebé, alergias…", fSend: "Pedir Reserva",
@@ -38,7 +38,7 @@
       s1T: "The finest seafood in Odivelas, since 2001", s1P: "For over twenty years we have served Ribeirada fresh shellfish, picked alive from our own tank, and the Portuguese food you'd eat at home. A family house to celebrate, share and come back to.",
       s2T: "From our tank to your table", s2P: "Blue lobster, spider crab, brown crab and scarlet prawn: picked alive, cooked to order and served simply, as it should be. By weight, at the day's price.",
       s3T: "A cellar worthy of the sea", s3P: "A climate-controlled cellar of Portuguese wines chosen to pair with shellfish, fish and our slow-cooked dishes. Ask for our suggestion.",
-      h2: "The Menu", cartaSub: "From our tank to your table · Since 2001", fav: "Most ordered", vivo: "Live", special: "House Suggestion",
+      h2: "Ribeirada Menu", cartaSub: "From our tank to your table · Since 2001", openMenu: "Open the Menu", menuHint: "One page, no scrolling. Pinch to zoom in.", zoomTip: "Pinch with two fingers · double-tap to zoom", fav: "Most ordered", vivo: "Live", special: "House Suggestion",
       demoPrices: "Indicative prices in this proposal — to be confirmed. Please tell us about allergies or intolerances.",
       reviews: "Google reviews", h7: "Bookings", p7: "Pick a day and time. Weekends fill up — book ahead.", orCall: "Or call us:",
       fDate: "Day", fTime: "Time", fPeople: "Guests", fName: "Name", fNote: "Notes (optional)", fNotePh: "Birthday, high chair, allergies…", fSend: "Request Booking",
@@ -58,7 +58,7 @@
       s1T: "El mejor marisco de Odivelas, desde 2001", s1P: "Desde hace más de veinte años servimos en Ribeirada marisco fresco, elegido vivo en nuestro vivero, y la cocina portuguesa de casa. Una casa familiar para celebrar, compartir y volver.",
       s2T: "Del vivero a la mesa", s2P: "Bogavante azul, centollo, buey y carabinero: se elige vivo, se cuece al momento y se sirve sencillo, como debe ser. Al peso, al precio del día.",
       s3T: "Una bodega a la altura del mar", s3P: "Bodega climatizada con vinos portugueses elegidos para acompañar marisco, pescado y los guisos de la casa. Pida nuestra sugerencia.",
-      h2: "La Carta", cartaSub: "Del vivero a la mesa · Desde 2001", fav: "El más pedido", vivo: "Vivo", special: "Sugerencia de la Casa",
+      h2: "Menú de la Ribeirada", cartaSub: "Del vivero a la mesa · Desde 2001", openMenu: "Abrir el Menú", menuHint: "Una página, sin scroll. Acerque con los dedos para ver mejor.", zoomTip: "Acerque con dos dedos · toque dos veces para ampliar", fav: "El más pedido", vivo: "Vivo", special: "Sugerencia de la Casa",
       demoPrices: "Precios orientativos en esta propuesta — a confirmar. Avísenos de alergias o intolerancias.",
       reviews: "reseñas Google", h7: "Reservas", p7: "Elija día y hora. El fin de semana se llena — reserve con antelación.", orCall: "O llámenos:",
       fDate: "Día", fTime: "Hora", fPeople: "Personas", fName: "Nombre", fNote: "Observaciones (opcional)", fNotePh: "Cumpleaños, trona, alergias…", fSend: "Pedir Reserva",
@@ -126,23 +126,53 @@
     return ["off", t("closedNow")];
   };
 
-  /* ---------- A Carta ---------- */
-  const C = S.carta || [];
-  const selo = (s) => s === "fav" ? `<span class="selo">${esc(t("fav"))}</span>` : s === "vivo" ? `<span class="selo">${esc(t("vivo"))}</span>` : "";
-  const drawMenu = () => {
-    $("#chips").innerHTML = C.map((c) => `<a href="#c-${esc(c.id)}">${esc(L(c.cat))}</a>`).join("");
-    const E = S.especial;
-    $("#special").innerHTML = E ? `<p class="sp__k">${esc(t("special"))}</p><h3 class="sp__t">${esc(L(E.t))}</h3><p class="sp__d">${esc(L(E.d))}</p><p class="sp__p">${esc(L(E.p))}</p>` : "";
-    $("#menuList").innerHTML = C.map((c) => `
-      <article class="cs" id="c-${esc(c.id)}">
-        <header class="cs__head"><h3>${esc(L(c.cat))}</h3></header>
-        ${c.nota ? `<p class="cs__nota">${esc(L(c.nota))}</p>` : ""}
-        <ul class="cs__list">${c.itens.map(([n, p, d, s]) => `
-          <li><div class="it__row"><span class="it__n">${esc(n)}</span><span class="it__dots" aria-hidden="true"></span><span class="it__p">${esc(p)}</span></div>
-          ${d || s ? `<div class="it__sub">${s ? selo(s) : ""}${d ? `<span>${esc(L(d))}</span>` : ""}</div>` : ""}</li>`).join("")}
-        </ul>
-      </article>`).join("");
+  /* ---------- Menu: uma imagem em ecrã inteiro, sem scroll, com zoom ---------- */
+  const mv = $("#menuViewer"), stage = $("#mvStage"), mImg = $("#mvImg");
+  let z = 1, tx = 0, ty = 0;
+  const pts = new Map(); let pinch0 = null, pan0 = null, lastTap = 0;
+  const clampPan = () => {
+    const r = stage.getBoundingClientRect();
+    const w = mImg.offsetWidth * z, h = mImg.offsetHeight * z;
+    const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
   };
+  const apply = () => { if (z <= 1) { z = 1; tx = 0; ty = 0; } clampPan(); mImg.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`; stage.classList.toggle("zoomed", z > 1); };
+  const zoomAt = (nz, cx, cy) => {
+    nz = Math.min(5, Math.max(1, nz));
+    const r = stage.getBoundingClientRect(); const ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
+    tx = ox - (ox - tx) * (nz / z); ty = oy - (oy - ty) * (nz / z); z = nz; apply();
+  };
+  const center = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const openMenu = () => {
+    mImg.src = `img/menu-${lang}.webp?v=2.4`; mImg.alt = t("h2");
+    z = 1; tx = 0; ty = 0; apply();
+    mv.showModal(); document.body.classList.add("lock");
+    $("#mvTip").classList.remove("hide"); setTimeout(() => $("#mvTip").classList.add("hide"), 3500);
+  };
+  const closeMenu = () => { mv.close(); document.body.classList.remove("lock"); };
+  mv.addEventListener("close", () => document.body.classList.remove("lock"));
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-menu]")) { e.preventDefault(); openMenu(); } });
+  $("#mvClose").addEventListener("click", closeMenu);
+  $("#mvIn").addEventListener("click", () => zoomAt(z * 1.6, ...center()));
+  $("#mvOut").addEventListener("click", () => zoomAt(z / 1.6, ...center()));
+  stage.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
+  stage.addEventListener("pointerdown", (e) => {
+    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch0 = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), z, cx: (p[0] + q[0]) / 2, cy: (p[1] + q[1]) / 2 }; pan0 = null; }
+    else if (pts.size === 1) {
+      const now = Date.now();
+      if (now - lastTap < 300) { zoomAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY); lastTap = 0; } else lastTap = now;
+      pan0 = { x: e.clientX, y: e.clientY, tx, ty, moved: false };
+    }
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && pinch0) { const [p, q] = [...pts.values()]; const d = Math.hypot(p[0] - q[0], p[1] - q[1]); zoomAt(pinch0.z * d / pinch0.d, pinch0.cx, pinch0.cy); }
+    else if (pts.size === 1 && pan0 && z > 1) { tx = pan0.tx + (e.clientX - pan0.x); ty = pan0.ty + (e.clientY - pan0.y); pan0.moved = true; apply(); }
+  });
+  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (pts.size === 0) pan0 = null; };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  addEventListener("resize", () => { if (mv.open) apply(); });
 
   /* ---------- Críticas (rotativas) ---------- */
   const Q = S.criticas || [];
@@ -220,7 +250,9 @@
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     $("#heroTexto").textContent = t("heroLead");
     $("#ratingLine").textContent = `${S.google.nota} ★ · ${S.google.criticas} ${t("reviews")}`;
-    drawMenu(); drawQuotes(); drawPeople();
+    drawQuotes(); drawPeople();
+    $("#domingoBand").textContent = S.domingo ? `${L(S.domingo.t)} · ${L(S.domingo.d)}` : "";
+    $("#menuThumb").src = `img/menu-${lang}-thumb.webp?v=2.4`;
     $("#gal").innerHTML = G.map(([src, cap], i) => `<button class="gal__item" data-i="${i}" aria-label="${esc(L(cap))}"><img src="${esc(src)}" alt="${esc(L(cap))}" loading="lazy" decoding="async" width="600" height="600"></button>`).join("");
     $("#faqList").innerHTML = (S.faq || []).map(([q, a]) => `<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join("");
     const td = new Date().getDay();
@@ -253,7 +285,7 @@
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
   }
-  function observe() { if (!io) return; $$(".split__txt, .cs, .carta__head, .book__inner, .info__txt").forEach((el) => { if (!el.classList.contains("rv")) { el.classList.add("rv"); io.observe(el); } }); }
+  function observe() { if (!io) return; $$(".split__txt, .carta__cover, .book__inner, .info__txt").forEach((el) => { if (!el.classList.contains("rv")) { el.classList.add("rv"); io.observe(el); } }); }
 
   render();
   restartQ();

@@ -32,3 +32,8 @@
 
 ## v2.3 — 2026-11-28
 - Fundo com padrão marinho em aguarela (tubarões, polvos, caranguejos, lavagantes, mexilhões) no estilo do logótipo, com véu suave nas secções claras, tingido de azul-marinho nas escuras e parallax ao fazer scroll.
+
+## v2.4 — 2026-11-28
+- "Menu da Ribeirada": capa com botão que abre a carta numa só imagem A4 (PT/EN/ES), sem scroll, com zoom (dedos, duplo toque, roda do rato, botões + e −).
+- Novidade do Instagram: Cozido à Portuguesa todos os domingos, na sala ou em takeaway (faixa na carta e FAQ).
+- Fonte da carta editável em menu-poster.html (gera img/menu-*.webp).

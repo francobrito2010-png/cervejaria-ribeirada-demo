@@ -1,0 +1,33 @@
+/* Carta em formato A4 (1240 × 1754) — fonte das imagens img/menu-*.webp */
+:root { --navy: #142a4f; --stone: #f7f5f1; --ink: #1d2433; --slate: #4a5568; --line: #cfc8bb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1240px; height: 1754px; overflow: hidden; }
+body { background: var(--stone); color: var(--ink); font: 400 23px/1.4 "EB Garamond", Georgia, serif; }
+.sheet { width: 1240px; height: 1754px; padding: 46px; background:
+  linear-gradient(rgb(247 245 241 / .9), rgb(247 245 241 / .9)), url("../img/patron-mar.webp") 0 0 / 620px repeat, var(--stone); }
+.frame { position: relative; height: 100%; border: 2px solid var(--navy); outline: 1px solid var(--navy); outline-offset: -12px; padding: 44px 64px 34px; display: flex; flex-direction: column; background: rgb(247 245 241 / .55); }
+.top { text-align: center; }
+.logo { display: block; width: 360px; height: auto; margin: 0 auto 4px; }
+h1 { margin: 0; font: 500 50px/1 "Cormorant Garamond", serif; letter-spacing: .42em; text-transform: uppercase; color: var(--navy); padding-left: .42em; }
+.sub { margin: 10px 0 0; font-style: italic; color: var(--slate); font-size: 22px; }
+.band { margin: 22px auto 26px; padding: 12px 26px; background: var(--navy); color: #fff; text-align: center; font: 600 21px "Cormorant Garamond", serif; letter-spacing: .2em; text-transform: uppercase; }
+.band em { font: italic 400 20px "EB Garamond", serif; letter-spacing: .02em; text-transform: none; opacity: .9; }
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+.sec { margin-bottom: 22px; }
+.sec h2 { margin: 0 0 4px; text-align: center; font: 600 25px "Cormorant Garamond", serif; letter-spacing: .3em; text-transform: uppercase; color: var(--navy); }
+.sec h2::after { content: ""; display: block; width: 46px; height: 1px; background: var(--navy); margin: 7px auto 0; }
+.nota { text-align: center; font-style: italic; font-size: 18.5px; color: var(--slate); margin: 6px 0 2px; line-height: 1.3; }
+.it { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; }
+.it .n { white-space: nowrap; }
+.it .d { flex: 1; border-bottom: 1.5px dotted #a39b8c; transform: translateY(-6px); min-width: 14px; }
+.it .p { color: var(--navy); white-space: nowrap; }
+.it small { display: block; font-style: italic; color: var(--slate); font-size: 17.5px; margin-top: -2px; }
+.it .w { display: flex; flex-direction: column; }
+.special { margin: 4px auto 18px; width: 82%; border: 1.5px solid var(--navy); padding: 14px 24px; text-align: center; }
+.special .k { margin: 0; font: 600 16px "Cormorant Garamond", serif; letter-spacing: .3em; text-transform: uppercase; color: var(--slate); }
+.special .t { margin: 2px 0; font: 600 30px "Cormorant Garamond", serif; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.special .x { margin: 0; font-size: 20px; }
+.foot { text-align: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.contact { margin: 0; font: 600 20px "Cormorant Garamond", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.note { margin: 6px 0 0; font-style: italic; font-size: 16px; color: var(--slate); }
+.special .pr { margin: 4px 0 0; font: 600 22px "Cormorant Garamond", serif; letter-spacing: .1em; color: var(--navy); }

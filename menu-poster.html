@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+<meta name="viewport" content="width=1240">
+<meta name="robots" content="noindex">
+<title>Menu — Cervejaria da Ribeirada</title>
+<!-- Página-fonte da carta em imagem (A4). Gera-se em img/menu-pt.webp / -en / -es. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="css/poster.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="frame">
+    <header class="top">
+      <img class="logo" src="img/logo-color.webp" alt="Ribeirada" width="900" height="320">
+      <h1 id="pTitle">Menu</h1>
+      <p class="sub" id="pSub"></p>
+    </header>
+    <div class="band" id="pBand"></div>
+    <main class="cols">
+      <div class="col" id="colL"></div>
+      <div class="col" id="colR"></div>
+    </main>
+    <section class="special" id="pSpecial"></section>
+    <footer class="foot">
+      <p class="contact" id="pContact"></p>
+      <p class="note" id="pNote"></p>
+    </footer>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="js/poster.js"></script>
+</body>
+</html>

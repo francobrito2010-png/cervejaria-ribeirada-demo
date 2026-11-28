@@ -52,6 +52,11 @@ window.SITE = {
   // presunto, queijo amanteigado, pão torrado) e dos vídeos do Instagram (carabineiro, viveiro, adega).
   // DEMO: preços indicativos e alguns pratos de cervejaria clássica — confirmar com a casa.
   // Item: [nome, preço, descrição {pt,en,es} opcional, selo opcional: "fav" (mais pedido) | "vivo" (do viveiro)]
+  // Real (Instagram, 20 e 27 nov 2026): Cozido à Portuguesa todos os domingos, na sala ou em takeaway
+  domingo: {
+    t: { pt: "Aos domingos: Cozido à Portuguesa", en: "Sundays: Cozido à Portuguesa", es: "Los domingos: Cozido à Portuguesa" },
+    d: { pt: "na sala ou em takeaway", en: "dine in or takeaway", es: "en sala o para llevar" }
+  },
   especial: {
     t: { pt: "Mariscada Ribeirada", en: "Ribeirada Seafood Platter", es: "Mariscada Ribeirada" },
     d: { pt: "Para dois: sapateira recheada, santola, camarão, lavagante azul do viveiro e o prego para fechar.", en: "For two: dressed brown crab, spider crab, prawns, blue lobster from the tank and a steak roll to finish.", es: "Para dos: buey relleno, centollo, gambas, bogavante azul del vivero y el prego para terminar." },
@@ -129,6 +134,9 @@ window.SITE = {
      { pt: "Sim. Para grupos grandes, reserve com antecedência por telefone.", en: "Yes. For large groups, please book ahead by phone.", es: "Sí. Para grupos grandes, reserve con antelación por teléfono." }],
     [{ pt: "Têm opções sem marisco?", en: "Do you have non-seafood options?", es: "¿Tienen opciones sin marisco?" },
      { pt: "Sim: carnes, pratos de tacho e peixe. Informe-nos de alergias ao reservar.", en: "Yes: meat, stews and fish. Let us know about allergies when booking.", es: "Sí: carnes, guisos y pescado. Avísenos de alergias al reservar." }],
+    // Fonte: Instagram (20 e 27 nov 2026)
+    [{ pt: "Fazem takeaway?", en: "Do you do takeaway?", es: "¿Hacen comida para llevar?" },
+     { pt: "Sim. Encomende pelo 21 934 5551 — aos domingos temos Cozido à Portuguesa, também para levar.", en: "Yes. Order on +351 21 934 5551 — on Sundays we serve Cozido à Portuguesa, also to take away.", es: "Sí. Pida al +351 21 934 5551 — los domingos hay Cozido à Portuguesa, también para llevar." }],
     // Fonte: críticas Google ("Parque de estacionamento gratuito", "Muitos lugares")
     [{ pt: "Há estacionamento?", en: "Is there parking?", es: "¿Hay aparcamiento?" },
      { pt: "Sim, há parque de estacionamento gratuito perto do restaurante.", en: "Yes, there's free parking close to the restaurant.", es: "Sí, hay aparcamiento gratuito cerca del restaurante." }]
