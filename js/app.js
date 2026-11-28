@@ -23,7 +23,7 @@
       reviews: "críticas Google", h7: "Reservas", p7: "Escolha o dia e a hora. Ao fim de semana a sala enche — reserve com antecedência.", orCall: "Ou ligue-nos:",
       fDate: "Dia", fTime: "Hora", fPeople: "Pessoas", fName: "Nome", fNote: "Observações (opcional)", fNotePh: "Aniversário, cadeira de bebé, alergias…", fSend: "Pedir Reserva",
       h8: "Perguntas Frequentes", h9: "Visite-nos", showMap: "Ver Mapa", mapNote: "O mapa é do Google e só carrega se aceitar.", directions: "Como Chegar",
-      ftC: "Contactos", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
+      ftC: "Contactos", ftV: "Visite-nos", ftR: "Reservas & Takeaway", ftTag: "Do viveiro para a mesa, em Odivelas, desde 2001.", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
       ckTxt: "Usamos apenas armazenamento essencial. O mapa do Google só carrega se aceitar.", ckNo: "Recusar", ckYes: "Aceitar",
       openNow: "Aberto agora · até às 23:30", closedToday: "Hoje encerrado · abrimos amanhã às 12:00", opensAt: "Abre hoje às 12:00", closedNow: "Fechado agora · abre às 12:00",
       close: "Fechar", errDate: "Escolha um dia.", errClosed: "À quarta-feira estamos encerrados. Escolha outro dia.", errName: "Diga-nos o seu nome.", errPast: "Escolha um dia a partir de hoje.",
@@ -43,7 +43,7 @@
       reviews: "Google reviews", h7: "Bookings", p7: "Pick a day and time. Weekends fill up — book ahead.", orCall: "Or call us:",
       fDate: "Day", fTime: "Time", fPeople: "Guests", fName: "Name", fNote: "Notes (optional)", fNotePh: "Birthday, high chair, allergies…", fSend: "Request Booking",
       h8: "FAQ", h9: "Visit Us", showMap: "Show Map", mapNote: "The map is by Google and only loads if you accept.", directions: "Directions",
-      ftC: "Contact", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
+      ftC: "Contact", ftV: "Visit Us", ftR: "Bookings & Takeaway", ftTag: "From our tank to your table, in Odivelas, since 2001.", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
       ckTxt: "We only use essential storage. The Google map loads only if you accept.", ckNo: "Decline", ckYes: "Accept",
       openNow: "Open now · until 23:30", closedToday: "Closed today · we open tomorrow at 12:00", opensAt: "Opens today at 12:00", closedNow: "Closed now · opens at 12:00",
       close: "Close", errDate: "Pick a day.", errClosed: "We're closed on Wednesdays. Please pick another day.", errName: "Please tell us your name.", errPast: "Pick a day from today onwards.",
@@ -63,7 +63,7 @@
       reviews: "reseñas Google", h7: "Reservas", p7: "Elija día y hora. El fin de semana se llena — reserve con antelación.", orCall: "O llámenos:",
       fDate: "Día", fTime: "Hora", fPeople: "Personas", fName: "Nombre", fNote: "Observaciones (opcional)", fNotePh: "Cumpleaños, trona, alergias…", fSend: "Pedir Reserva",
       h8: "Preguntas Frecuentes", h9: "Visítenos", showMap: "Ver Mapa", mapNote: "El mapa es de Google y solo carga si acepta.", directions: "Cómo Llegar",
-      ftC: "Contacto", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
+      ftC: "Contacto", ftV: "Visítenos", ftR: "Reservas y Takeaway", ftTag: "Del vivero a la mesa, en Odivelas, desde 2001.", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
       ckTxt: "Solo usamos almacenamiento esencial. El mapa de Google solo carga si acepta.", ckNo: "Rechazar", ckYes: "Aceptar",
       openNow: "Abierto ahora · hasta las 23:30", closedToday: "Hoy cerrado · abrimos mañana a las 12:00", opensAt: "Abre hoy a las 12:00", closedNow: "Cerrado ahora · abre a las 12:00",
       close: "Cerrar", errDate: "Elija un día.", errClosed: "Los miércoles cerramos. Elija otro día.", errName: "Díganos su nombre.", errPast: "Elija un día a partir de hoy.",
@@ -275,8 +275,9 @@
       <ul class="hours">${hor}</ul>
       <p><a href="tel:${esc(S.telefoneLink)}">${esc(S.telefone)}</a> · <a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
       <div class="info__btns"><a class="btn btn--navy" href="#reservas">${esc(t("bookTable"))}</a><a class="btn btn--line-navy" href="${esc(S.mapaLink)}" target="_blank" rel="noopener">${esc(t("directions"))}</a></div>`;
-    $("#ftrContact").innerHTML = `<li>${esc(S.morada)}</li><li><a href="tel:${esc(S.telefoneLink)}">${esc(S.telefone)}</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li>`;
-    $("#ftrHours").innerHTML = (S.horario || []).map(([d, h]) => `<li>${esc(L(d))}: ${esc(L(h))}</li>`).join("");
+    $("#ftrContact").innerHTML = `<li>Av. Amália Rodrigues 10C<br>2675-623 Odivelas</li><li><a class="ftr__more" href="${esc(S.mapaLink)}" target="_blank" rel="noopener">${esc(t("directions"))} →</a></li><li><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></li>`;
+    $("#ftrHours").innerHTML = (S.horario || []).map(([d, h]) => `<li class="ftr__hour"><span>${esc(L(d))}</span><span>${esc(L(h))}</span></li>`).join("") + `<li class="ftr__open"><span class="dot${st === "on" ? "" : " dot--off"}" aria-hidden="true"></span>${esc(txt)}</li>`;
+    $("#ftrDomingo").textContent = S.domingo ? `${L(S.domingo.t)} · ${L(S.domingo.d)}` : "";
     $("#ftrLegal").textContent = `© ${new Date().getFullYear()} ${S.empresa}${S.nif ? " · NIF " + S.nif : ""}`;
     observe();
   };

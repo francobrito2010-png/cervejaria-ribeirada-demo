@@ -45,3 +45,6 @@
 
 ## v2.6 — 2026-11-28
 - Vídeo do topo refeito: sem interpolação de fotogramas (as letras já não piscam), resolução maior (900×1600 telemóvel, 1080×1216 computador), menos compressão e sem a transição borrada entre o nome e os tubarões.
+
+## v2.7 — 2026-11-28
+- Rodapé redesenhado "fundo do mar": onda no topo, azul profundo com brilho, padrão marinho subtil, logótipo com brilho, frase da casa, botões Reservar/Abrir o Menu, ícones (Instagram, Maps, telefone, email), colunas Visite-nos / Horário (aberto agora) / Reservas & Takeaway e barra legal.
