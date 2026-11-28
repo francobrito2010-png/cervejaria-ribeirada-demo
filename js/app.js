@@ -83,8 +83,8 @@
   const hv = $("#heroVideo");
   if (hv) {
     const desk = matchMedia("(min-aspect-ratio: 4/5)").matches;
-    hv.poster = desk ? "img/hero-poster-desk.webp" : "img/hero-poster.webp";
-    hv.src = desk ? "img/hero-desk.mp4?v=2" : "img/hero.mp4?v=2";
+    hv.poster = desk ? "img/hero-poster-desk.webp?v=4" : "img/hero-poster.webp?v=4";
+    hv.src = desk ? "img/hero-desk.mp4?v=4" : "img/hero.mp4?v=4";
     hv.muted = true;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); }
     else { const p = hv.play(); if (p && p.catch) p.catch(() => {}); }

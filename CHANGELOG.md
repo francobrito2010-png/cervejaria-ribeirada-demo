@@ -42,3 +42,6 @@
 - Nova folha "Pratos do Dia" com os pratos e preços REAIS do cliente (história do Instagram), 1 e 2 pessoas, sopas do dia.
 - Visor com duas folhas (Pratos do Dia · Marisco & Petiscos): separadores, setas e deslizar com o dedo; PT/EN/ES.
 - Retirados os pratos inventados "Do Mar" e "Da Terra"; Mariscada sem preço inventado (preço do dia).
+
+## v2.6 — 2026-11-28
+- Vídeo do topo refeito: sem interpolação de fotogramas (as letras já não piscam), resolução maior (900×1600 telemóvel, 1080×1216 computador), menos compressão e sem a transição borrada entre o nome e os tubarões.
