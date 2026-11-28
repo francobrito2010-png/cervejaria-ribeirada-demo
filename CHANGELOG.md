@@ -48,3 +48,6 @@
 
 ## v2.7 — 2026-11-28
 - Rodapé redesenhado "fundo do mar": onda no topo, azul profundo com brilho, padrão marinho subtil, logótipo com brilho, frase da casa, botões Reservar/Abrir o Menu, ícones (Instagram, Maps, telefone, email), colunas Visite-nos / Horário (aberto agora) / Reservas & Takeaway e barra legal.
+
+## v2.8 — 2026-11-28
+- Corrigido: botão "Reservar Mesa" da secção de contactos tinha texto azul sobre fundo azul. Revistos os restantes botões (contraste OK).

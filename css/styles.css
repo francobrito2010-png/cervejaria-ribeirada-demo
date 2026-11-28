@@ -405,3 +405,9 @@ p { margin: 0 0 1.1em; }
   .ftr__legal { text-align: center; width: 100%; }
   .ftr__links { justify-content: center; }
 }
+
+/* Contraste dos botões dentro de secções com cor de link própria */
+.info__txt a.btn--navy, .info__txt a.btn--navy:hover { color: #fff; }
+.info__txt a.btn--line-navy:hover { color: #fff; }
+.ftr a.btn--white, .ftr a.btn--white:hover { color: var(--navy); }
+.ftr .btn--line:hover { color: var(--navy); }
