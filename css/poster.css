@@ -31,3 +31,23 @@ h1 { margin: 0; font: 500 50px/1 "Cormorant Garamond", serif; letter-spacing: .4
 .contact { margin: 0; font: 600 20px "Cormorant Garamond", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
 .note { margin: 6px 0 0; font-style: italic; font-size: 16px; color: var(--slate); }
 .special .pr { margin: 4px 0 0; font: 600 22px "Cormorant Garamond", serif; letter-spacing: .1em; color: var(--navy); }
+
+/* Folha "Pratos do Dia" */
+.dia { flex: 1; width: 88%; margin: 0 auto; }
+.dia .sec { margin-bottom: 18px; }
+.dia .it { font-size: 23px; }
+.tbl-head, .row { display: grid; grid-template-columns: auto 1fr 112px 112px; align-items: baseline; column-gap: 10px; }
+.tbl-head { margin: 8px 0 2px; font: 600 16px "Cormorant Garamond", serif; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); }
+.tbl-head span:nth-child(n+2) { text-align: right; }
+.tbl-head span:first-child { grid-column: 1 / 3; }
+.row { padding: 5.5px 0; font-size: 23px; }
+.row .n { white-space: nowrap; }
+.row .d { border-bottom: 1.5px dotted #a39b8c; transform: translateY(-6px); min-width: 14px; }
+.row .p { text-align: right; color: var(--navy); white-space: nowrap; }
+.row .p2 { color: var(--slate); }
+/* Folha "Marisco & Petiscos": menos itens → letra maior e mais ar */
+.is-carta .cols { gap: 0 72px; }
+.is-carta .sec { margin-bottom: 34px; }
+.is-carta .it { font-size: 25px; padding: 8px 0; }
+.is-carta .sec h2 { font-size: 27px; }
+.is-carta .special { margin-top: 10px; }

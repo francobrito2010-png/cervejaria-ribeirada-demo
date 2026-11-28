@@ -18,7 +18,7 @@
       s1T: "O melhor marisco de Odivelas, desde 2001", s1P: "Há mais de vinte anos que servimos a Ribeirada com marisco fresco, escolhido vivo no nosso viveiro, e a cozinha portuguesa que se come em casa. Uma casa de família, onde se vem celebrar, partilhar e voltar.",
       s2T: "Do viveiro para a mesa", s2P: "Lavagante azul, santola, sapateira e carabineiro: escolhe-se vivo, coze-se na hora e serve-se simples, como deve ser. Ao peso, ao preço do dia.",
       s3T: "Uma adega à altura do mar", s3P: "Garrafeira climatizada com vinhos portugueses escolhidos para acompanhar marisco, peixe e os pratos de tacho da casa. Peça a nossa sugestão.",
-      h2: "Menu da Ribeirada", cartaSub: "Do viveiro para a mesa · Desde 2001", openMenu: "Abrir o Menu", menuHint: "Uma página, sem scroll. Aproxime com os dedos para ver melhor.", zoomTip: "Aproxime com dois dedos · toque duas vezes para ampliar", fav: "Mais pedido", vivo: "Vivo", special: "Sugestão da Casa",
+      h2: "Menu da Ribeirada", cartaSub: "Do viveiro para a mesa · Desde 2001", openMenu: "Abrir o Menu", zoomTip: "Aproxime com dois dedos · deslize para mudar de folha", tabDia: "Pratos do Dia", tabCarta: "Marisco & Petiscos", menuHint: "Pratos do dia e marisco, cada um numa só página. Aproxime com os dedos.", fav: "Mais pedido", vivo: "Vivo", special: "Sugestão da Casa",
       demoPrices: "Preços indicativos nesta proposta — a confirmar com a casa. Informe-nos de alergias ou intolerâncias.",
       reviews: "críticas Google", h7: "Reservas", p7: "Escolha o dia e a hora. Ao fim de semana a sala enche — reserve com antecedência.", orCall: "Ou ligue-nos:",
       fDate: "Dia", fTime: "Hora", fPeople: "Pessoas", fName: "Nome", fNote: "Observações (opcional)", fNotePh: "Aniversário, cadeira de bebé, alergias…", fSend: "Pedir Reserva",
@@ -38,7 +38,7 @@
       s1T: "The finest seafood in Odivelas, since 2001", s1P: "For over twenty years we have served Ribeirada fresh shellfish, picked alive from our own tank, and the Portuguese food you'd eat at home. A family house to celebrate, share and come back to.",
       s2T: "From our tank to your table", s2P: "Blue lobster, spider crab, brown crab and scarlet prawn: picked alive, cooked to order and served simply, as it should be. By weight, at the day's price.",
       s3T: "A cellar worthy of the sea", s3P: "A climate-controlled cellar of Portuguese wines chosen to pair with shellfish, fish and our slow-cooked dishes. Ask for our suggestion.",
-      h2: "Ribeirada Menu", cartaSub: "From our tank to your table · Since 2001", openMenu: "Open the Menu", menuHint: "One page, no scrolling. Pinch to zoom in.", zoomTip: "Pinch with two fingers · double-tap to zoom", fav: "Most ordered", vivo: "Live", special: "House Suggestion",
+      h2: "Ribeirada Menu", cartaSub: "From our tank to your table · Since 2001", openMenu: "Open the Menu", zoomTip: "Pinch to zoom · swipe to change page", tabDia: "Dishes of the Day", tabCarta: "Seafood & Small Plates", menuHint: "Dishes of the day and seafood, each on one page. Pinch to zoom.", fav: "Most ordered", vivo: "Live", special: "House Suggestion",
       demoPrices: "Indicative prices in this proposal — to be confirmed. Please tell us about allergies or intolerances.",
       reviews: "Google reviews", h7: "Bookings", p7: "Pick a day and time. Weekends fill up — book ahead.", orCall: "Or call us:",
       fDate: "Day", fTime: "Time", fPeople: "Guests", fName: "Name", fNote: "Notes (optional)", fNotePh: "Birthday, high chair, allergies…", fSend: "Request Booking",
@@ -58,7 +58,7 @@
       s1T: "El mejor marisco de Odivelas, desde 2001", s1P: "Desde hace más de veinte años servimos en Ribeirada marisco fresco, elegido vivo en nuestro vivero, y la cocina portuguesa de casa. Una casa familiar para celebrar, compartir y volver.",
       s2T: "Del vivero a la mesa", s2P: "Bogavante azul, centollo, buey y carabinero: se elige vivo, se cuece al momento y se sirve sencillo, como debe ser. Al peso, al precio del día.",
       s3T: "Una bodega a la altura del mar", s3P: "Bodega climatizada con vinos portugueses elegidos para acompañar marisco, pescado y los guisos de la casa. Pida nuestra sugerencia.",
-      h2: "Menú de la Ribeirada", cartaSub: "Del vivero a la mesa · Desde 2001", openMenu: "Abrir el Menú", menuHint: "Una página, sin scroll. Acerque con los dedos para ver mejor.", zoomTip: "Acerque con dos dedos · toque dos veces para ampliar", fav: "El más pedido", vivo: "Vivo", special: "Sugerencia de la Casa",
+      h2: "Menú de la Ribeirada", cartaSub: "Del vivero a la mesa · Desde 2001", openMenu: "Abrir el Menú", zoomTip: "Acerque con dos dedos · deslice para cambiar de hoja", tabDia: "Platos del Día", tabCarta: "Marisco y Tapas", menuHint: "Platos del día y marisco, cada uno en una sola página. Acerque con los dedos.", fav: "El más pedido", vivo: "Vivo", special: "Sugerencia de la Casa",
       demoPrices: "Precios orientativos en esta propuesta — a confirmar. Avísenos de alergias o intolerancias.",
       reviews: "reseñas Google", h7: "Reservas", p7: "Elija día y hora. El fin de semana se llena — reserve con antelación.", orCall: "O llámenos:",
       fDate: "Día", fTime: "Hora", fPeople: "Personas", fName: "Nombre", fNote: "Observaciones (opcional)", fNotePh: "Cumpleaños, trona, alergias…", fSend: "Pedir Reserva",
@@ -143,8 +143,19 @@
     tx = ox - (ox - tx) * (nz / z); ty = oy - (oy - ty) * (nz / z); z = nz; apply();
   };
   const center = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const SHEETS = ["dia", "carta"]; let sheet = "dia";
+  const showSheet = (k) => {
+    sheet = k; mImg.src = `img/menu-${k}-${lang}.webp?v=2.5`; mImg.alt = t(k === "dia" ? "tabDia" : "tabCarta");
+    $$(".mv__tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sheet === k)));
+    z = 1; tx = 0; ty = 0; apply();
+  };
+  const step = (d) => showSheet(SHEETS[(SHEETS.indexOf(sheet) + d + SHEETS.length) % SHEETS.length]);
+  $$(".mv__tab").forEach((b) => b.addEventListener("click", () => showSheet(b.dataset.sheet)));
+  $("#mvPrev").addEventListener("click", () => step(-1));
+  $("#mvNext").addEventListener("click", () => step(1));
+  addEventListener("keydown", (e) => { if (!mv.open) return; if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
   const openMenu = () => {
-    mImg.src = `img/menu-${lang}.webp?v=2.4`; mImg.alt = t("h2");
+    showSheet("dia");
     z = 1; tx = 0; ty = 0; apply();
     mv.showModal(); document.body.classList.add("lock");
     $("#mvTip").classList.remove("hide"); setTimeout(() => $("#mvTip").classList.add("hide"), 3500);
@@ -170,7 +181,7 @@
     if (pts.size === 2 && pinch0) { const [p, q] = [...pts.values()]; const d = Math.hypot(p[0] - q[0], p[1] - q[1]); zoomAt(pinch0.z * d / pinch0.d, pinch0.cx, pinch0.cy); }
     else if (pts.size === 1 && pan0 && z > 1) { tx = pan0.tx + (e.clientX - pan0.x); ty = pan0.ty + (e.clientY - pan0.y); pan0.moved = true; apply(); }
   });
-  const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (pts.size === 0) pan0 = null; };
+  const up = (e) => { if (pts.size === 1 && pan0 && z === 1) { const dx = e.clientX - pan0.x, dy = e.clientY - pan0.y; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1); } pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (pts.size === 0) pan0 = null; };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   addEventListener("resize", () => { if (mv.open) apply(); });
 
@@ -252,7 +263,7 @@
     $("#ratingLine").textContent = `${S.google.nota} ★ · ${S.google.criticas} ${t("reviews")}`;
     drawQuotes(); drawPeople();
     $("#domingoBand").textContent = S.domingo ? `${L(S.domingo.t)} · ${L(S.domingo.d)}` : "";
-    $("#menuThumb").src = `img/menu-${lang}-thumb.webp?v=2.4`;
+    $("#menuThumb").src = `img/menu-dia-${lang}-thumb.webp?v=2.5`;
     $("#gal").innerHTML = G.map(([src, cap], i) => `<button class="gal__item" data-i="${i}" aria-label="${esc(L(cap))}"><img src="${esc(src)}" alt="${esc(L(cap))}" loading="lazy" decoding="async" width="600" height="600"></button>`).join("");
     $("#faqList").innerHTML = (S.faq || []).map(([q, a]) => `<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join("");
     const td = new Date().getDay();

@@ -37,3 +37,8 @@
 - "Menu da Ribeirada": capa com botão que abre a carta numa só imagem A4 (PT/EN/ES), sem scroll, com zoom (dedos, duplo toque, roda do rato, botões + e −).
 - Novidade do Instagram: Cozido à Portuguesa todos os domingos, na sala ou em takeaway (faixa na carta e FAQ).
 - Fonte da carta editável em menu-poster.html (gera img/menu-*.webp).
+
+## v2.5 — 2026-11-28
+- Nova folha "Pratos do Dia" com os pratos e preços REAIS do cliente (história do Instagram), 1 e 2 pessoas, sopas do dia.
+- Visor com duas folhas (Pratos do Dia · Marisco & Petiscos): separadores, setas e deslizar com o dedo; PT/EN/ES.
+- Retirados os pratos inventados "Do Mar" e "Da Terra"; Mariscada sem preço inventado (preço do dia).

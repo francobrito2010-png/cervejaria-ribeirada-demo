@@ -52,6 +52,32 @@ window.SITE = {
   // presunto, queijo amanteigado, pão torrado) e dos vídeos do Instagram (carabineiro, viveiro, adega).
   // DEMO: preços indicativos e alguns pratos de cervejaria clássica — confirmar com a casa.
   // Item: [nome, preço, descrição {pt,en,es} opcional, selo opcional: "fav" (mais pedido) | "vivo" (do viveiro)]
+  // ---- PRATOS DO DIA — REAL (história do Instagram, 28 nov 2026). [nome, 1 pessoa, 2 pessoas] ----
+  pratosDia: {
+    sopas: [["Creme de legumes / Juliana / Caldo verde", "1,95 €"], ["Caldo de camarão", "3,90 €"]],
+    pratos: [
+      ["Leitão à Bairrada", "25,90 €", "36,90 €"],
+      ["Arroz de pato", "14,90 €", "29,90 €"],
+      ["Língua estufada c/ puré", "14,90 €", "29,90 €"],
+      ["Pernil assado no forno", "14,90 €", ""],
+      ["Caril de vitela c/ camarão", "14,90 €", "29,90 €"],
+      ["Iscas à minhota", "13,90 €", "26,90 €"],
+      ["Bochechas à alentejana", "17,90 €", ""],
+      ["Bifinhos de peru fritos c/ cogumelos", "16,90 €", "28,90 €"],
+      ["Costeletas de borrego grelhadas", "15,90 €", ""],
+      ["Bife da vazia à portuguesa", "18,90 €", ""],
+      ["Bife da vazia c/ molho cervejada", "18,90 €", ""],
+      ["Bacalhau c/ natas", "15,90 €", "28,90 €"],
+      ["Carapauzinhos fritos c/ arroz de feijão", "15,90 €", "29,90 €"],
+      ["Peixe-espada grelhado c/ legumes", "17,90 €", ""],
+      ["Choco frito", "16,90 €", "29,90 €"],
+      ["Filetes de pescada c/ arroz de feijão", "16,90 €", "29,90 €"],
+      ["Feijoada de gambas", "18,50 €", "37,90 €"],
+      ["Dourada / Robalo / Salmão à lagareiro", "16,90 €", ""],
+      ["Chocos à lagareiro", "17,90 €", ""],
+      ["Arroz de lagosta", "25,90 €", ""]
+    ]
+  },
   // Real (Instagram, 20 e 27 nov 2026): Cozido à Portuguesa todos os domingos, na sala ou em takeaway
   domingo: {
     t: { pt: "Aos domingos: Cozido à Portuguesa", en: "Sundays: Cozido à Portuguesa", es: "Los domingos: Cozido à Portuguesa" },
@@ -60,7 +86,7 @@ window.SITE = {
   especial: {
     t: { pt: "Mariscada Ribeirada", en: "Ribeirada Seafood Platter", es: "Mariscada Ribeirada" },
     d: { pt: "Para dois: sapateira recheada, santola, camarão, lavagante azul do viveiro e o prego para fechar.", en: "For two: dressed brown crab, spider crab, prawns, blue lobster from the tank and a steak roll to finish.", es: "Para dos: buey relleno, centollo, gambas, bogavante azul del vivero y el prego para terminar." },
-    p: { pt: "desde 79 € · 2 pessoas", en: "from €79 · for 2", es: "desde 79 € · 2 personas" } // DEMO
+    p: { pt: "Para 2 pessoas · preço do dia", en: "For 2 · market price", es: "Para 2 personas · precio del día" } // composição DEMO — confirmar com a casa
   },
   carta: [
     { id: "viveiro", icon: "crab", cat: { pt: "Do Viveiro", en: "From the Tank", es: "Del Vivero" },
