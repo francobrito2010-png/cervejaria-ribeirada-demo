@@ -23,7 +23,7 @@
       reviews: "críticas Google", h7: "Reservas", p7: "Escolha o dia e a hora. Ao fim de semana a sala enche — reserve com antecedência.", orCall: "Ou ligue-nos:",
       fDate: "Dia", fTime: "Hora", fPeople: "Pessoas", fName: "Nome", fNote: "Observações (opcional)", fNotePh: "Aniversário, cadeira de bebé, alergias…", fSend: "Pedir Reserva",
       h8: "Perguntas Frequentes", h9: "Visite-nos", showMap: "Ver Mapa", mapNote: "O mapa é do Google e só carrega se aceitar.", directions: "Como Chegar",
-      ftC: "Contactos", ftV: "Visite-nos", ftR: "Reservas & Takeaway", ftTag: "Do viveiro para a mesa, em Odivelas, desde 2001.", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
+      storT: "Histórias da Casa", storP: "Toque numa história e veja como é estar à mesa na Ribeirada.", storFollow: "Seguir no Instagram", ftC: "Contactos", ftV: "Visite-nos", ftR: "Reservas & Takeaway", ftTag: "Do viveiro para a mesa, em Odivelas, desde 2001.", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
       ckTxt: "Usamos apenas armazenamento essencial. O mapa do Google só carrega se aceitar.", ckNo: "Recusar", ckYes: "Aceitar",
       openNow: "Aberto agora · até às 23:30", closedToday: "Hoje encerrado · abrimos amanhã às 12:00", opensAt: "Abre hoje às 12:00", closedNow: "Fechado agora · abre às 12:00",
       close: "Fechar", errDate: "Escolha um dia.", errClosed: "À quarta-feira estamos encerrados. Escolha outro dia.", errName: "Diga-nos o seu nome.", errPast: "Escolha um dia a partir de hoje.",
@@ -43,7 +43,7 @@
       reviews: "Google reviews", h7: "Bookings", p7: "Pick a day and time. Weekends fill up — book ahead.", orCall: "Or call us:",
       fDate: "Day", fTime: "Time", fPeople: "Guests", fName: "Name", fNote: "Notes (optional)", fNotePh: "Birthday, high chair, allergies…", fSend: "Request Booking",
       h8: "FAQ", h9: "Visit Us", showMap: "Show Map", mapNote: "The map is by Google and only loads if you accept.", directions: "Directions",
-      ftC: "Contact", ftV: "Visit Us", ftR: "Bookings & Takeaway", ftTag: "From our tank to your table, in Odivelas, since 2001.", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
+      storT: "Stories from the House", storP: "Tap a story and see what it feels like to eat at Ribeirada.", storFollow: "Follow on Instagram", ftC: "Contact", ftV: "Visit Us", ftR: "Bookings & Takeaway", ftTag: "From our tank to your table, in Odivelas, since 2001.", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
       ckTxt: "We only use essential storage. The Google map loads only if you accept.", ckNo: "Decline", ckYes: "Accept",
       openNow: "Open now · until 23:30", closedToday: "Closed today · we open tomorrow at 12:00", opensAt: "Opens today at 12:00", closedNow: "Closed now · opens at 12:00",
       close: "Close", errDate: "Pick a day.", errClosed: "We're closed on Wednesdays. Please pick another day.", errName: "Please tell us your name.", errPast: "Pick a day from today onwards.",
@@ -63,7 +63,7 @@
       reviews: "reseñas Google", h7: "Reservas", p7: "Elija día y hora. El fin de semana se llena — reserve con antelación.", orCall: "O llámenos:",
       fDate: "Día", fTime: "Hora", fPeople: "Personas", fName: "Nombre", fNote: "Observaciones (opcional)", fNotePh: "Cumpleaños, trona, alergias…", fSend: "Pedir Reserva",
       h8: "Preguntas Frecuentes", h9: "Visítenos", showMap: "Ver Mapa", mapNote: "El mapa es de Google y solo carga si acepta.", directions: "Cómo Llegar",
-      ftC: "Contacto", ftV: "Visítenos", ftR: "Reservas y Takeaway", ftTag: "Del vivero a la mesa, en Odivelas, desde 2001.", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
+      storT: "Historias de la Casa", storP: "Toque una historia y vea cómo es sentarse a la mesa en Ribeirada.", storFollow: "Seguir en Instagram", ftC: "Contacto", ftV: "Visítenos", ftR: "Reservas y Takeaway", ftTag: "Del vivero a la mesa, en Odivelas, desde 2001.", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
       ckTxt: "Solo usamos almacenamiento esencial. El mapa de Google solo carga si acepta.", ckNo: "Rechazar", ckYes: "Aceptar",
       openNow: "Abierto ahora · hasta las 23:30", closedToday: "Hoy cerrado · abrimos mañana a las 12:00", opensAt: "Abre hoy a las 12:00", closedNow: "Cerrado ahora · abre a las 12:00",
       close: "Cerrar", errDate: "Elija un día.", errClosed: "Los miércoles cerramos. Elija otro día.", errName: "Díganos su nombre.", errPast: "Elija un día a partir de hoy.",
@@ -201,6 +201,48 @@
   $("#qDots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; showQ(+b.dataset.i); restartQ(); });
   const restartQ = () => { clearInterval(qTimer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) qTimer = setInterval(() => showQ(qi + 1), 6500); };
 
+  /* ---------- Histórias (estilo Instagram) ---------- */
+  const ST = S.stories || [];
+  const sv = $("#storyViewer"), svVideo = $("#svVideo"), svBars = $("#svBars");
+  let si = 0, svTimer = null;
+  const drawStories = () => {
+    $("#storyRow").innerHTML = ST.map(([k, lab], i) => `
+      <button type="button" class="story" data-i="${i}" aria-label="${esc(L(lab))}">
+        <span class="story__media"><img src="stories/${k}.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></span>
+        <span class="story__ring" aria-hidden="true"></span>
+        <span class="story__play" aria-hidden="true">▶</span>
+        <span class="story__label">${esc(L(lab))}</span>
+      </button>`).join("");
+    svBars.innerHTML = ST.map(() => `<span><i></i></span>`).join("");
+  };
+  const svFill = () => {
+    $$("#svBars i").forEach((b, j) => { b.style.width = j < si ? "100%" : j > si ? "0%" : (svVideo.duration ? (svVideo.currentTime / svVideo.duration * 100).toFixed(1) + "%" : "0%"); });
+    if (sv.open) svTimer = requestAnimationFrame(svFill);
+  };
+  const svShow = (i) => {
+    if (i < 0) i = 0;
+    if (i >= ST.length) { svClose(); return; }
+    si = i; const [k, lab] = ST[si];
+    $("#svLabel").textContent = L(lab);
+    svVideo.poster = `stories/${k}.webp`; svVideo.src = `stories/${k}.mp4`; svVideo.muted = true;
+    const p = svVideo.play(); if (p && p.catch) p.catch(() => {});
+    const nx = ST[si + 1]; if (nx) { const l = document.createElement("link"); l.rel = "preload"; l.as = "video"; l.href = `stories/${nx[0]}.mp4`; document.head.appendChild(l); }
+  };
+  const svOpen = (i) => { sv.showModal(); document.body.classList.add("lock"); svShow(i); cancelAnimationFrame(svTimer); svFill(); };
+  const svClose = () => { svVideo.pause(); svVideo.removeAttribute("src"); svVideo.load(); cancelAnimationFrame(svTimer); if (sv.open) sv.close(); document.body.classList.remove("lock"); };
+  svVideo.addEventListener("ended", () => svShow(si + 1));
+  $("#storyRow").addEventListener("click", (e) => { const b = e.target.closest(".story"); if (b) svOpen(+b.dataset.i); });
+  $("#svNext").addEventListener("click", () => svShow(si + 1));
+  $("#svPrev").addEventListener("click", () => svShow(si - 1));
+  $("#svClose").addEventListener("click", svClose);
+  $("#svCta").addEventListener("click", () => svClose());
+  sv.addEventListener("close", () => { svVideo.pause(); document.body.classList.remove("lock"); });
+  sv.addEventListener("click", (e) => { if (e.target === sv) svClose(); });
+  addEventListener("keydown", (e) => { if (!sv.open) return; if (e.key === "ArrowRight") svShow(si + 1); if (e.key === "ArrowLeft") svShow(si - 1); });
+  let sy0 = null;
+  sv.addEventListener("pointerdown", (e) => { sy0 = [e.clientX, e.clientY]; svVideo.pause(); });
+  sv.addEventListener("pointerup", (e) => { if (!sy0) return; const dy = e.clientY - sy0[1], dx = e.clientX - sy0[0]; sy0 = null; if (dy > 90 && Math.abs(dy) > Math.abs(dx)) { svClose(); return; } if (sv.open && svVideo.paused) { const p = svVideo.play(); if (p && p.catch) p.catch(() => {}); } });
+
   /* ---------- Galeria + lightbox ---------- */
   const G = S.galeria || [];
   const lb = $("#lb"), lbImg = $("#lbImg"); let li = 0;
@@ -261,7 +303,7 @@
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     $("#heroTexto").textContent = t("heroLead");
     $("#ratingLine").textContent = `${S.google.nota} ★ · ${S.google.criticas} ${t("reviews")}`;
-    drawQuotes(); drawPeople();
+    drawQuotes(); drawPeople(); drawStories();
     $("#domingoBand").textContent = S.domingo ? `${L(S.domingo.t)} · ${L(S.domingo.d)}` : "";
     $("#menuThumb").src = `img/menu-dia-${lang}-thumb.webp?v=2.5`;
     $("#gal").innerHTML = G.map(([src, cap], i) => `<button class="gal__item" data-i="${i}" aria-label="${esc(L(cap))}"><img src="${esc(src)}" alt="${esc(L(cap))}" loading="lazy" decoding="async" width="600" height="600"></button>`).join("");

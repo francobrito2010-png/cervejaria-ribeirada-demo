@@ -51,3 +51,7 @@
 
 ## v2.8 — 2026-11-28
 - Corrigido: botão "Reservar Mesa" da secção de contactos tinha texto azul sobre fundo azul. Revistos os restantes botões (contraste OK).
+
+## v2.9 — 2026-11-28
+- Cabeçalho com onda e textura marinha (como o rodapé), com linha azul fina.
+- Nova secção "Histórias da Casa": 10 vídeos curtos (5 s) tirados dos reels do Instagram do cliente, em cartões verticais; visor estilo Instagram com barras de progresso, toque para avançar/recuar, deslizar para baixo para fechar e botão Reservar.

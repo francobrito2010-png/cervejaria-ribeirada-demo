@@ -411,3 +411,53 @@ p { margin: 0 0 1.1em; }
 .info__txt a.btn--line-navy:hover { color: #fff; }
 .ftr a.btn--white, .ftr a.btn--white:hover { color: var(--navy); }
 .ftr .btn--line:hover { color: var(--navy); }
+
+/* ================= CABEÇALHO com onda e textura marinha ================= */
+.hdr { background: var(--pat) 0 0 / 420px repeat, var(--navy); background-blend-mode: multiply; }
+.hdr::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 26px; pointer-events: none;
+  background: var(--pat) 0 calc(-1 * var(--hdr)) / 420px repeat, var(--navy); background-blend-mode: multiply;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1440 26%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H1440V8C1300 26 1180 22 1040 12C900 2 780 4 640 14C500 24 380 26 240 16C140 9 60 6 0 10Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1440 26%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0H1440V8C1300 26 1180 22 1040 12C900 2 780 4 640 14C500 24 380 26 240 16C140 9 60 6 0 10Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / .18)); }
+.hdr::before { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 2px); height: 22px; pointer-events: none; opacity: .5;
+  background: var(--sky);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1440 22%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 8C60 4 140 7 240 14C380 24 500 22 640 12C780 2 900 0 1040 10C1180 20 1300 24 1440 6V7C1300 25 1180 21 1040 11C900 1 780 3 640 13C500 23 380 25 240 15C140 8 60 5 0 9Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1440 22%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 8C60 4 140 7 240 14C380 24 500 22 640 12C780 2 900 0 1040 10C1180 20 1300 24 1440 6V7C1300 25 1180 21 1040 11C900 1 780 3 640 13C500 23 380 25 240 15C140 8 60 5 0 9Z%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+
+/* ================= HISTÓRIAS (cartões 9:16 + visor estilo Instagram) ================= */
+.stories { padding: clamp(56px, 8vw, 100px) 0 clamp(48px, 7vw, 80px); text-align: center; background: linear-gradient(rgb(247 245 241 / .9), rgb(247 245 241 / .9)), var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--stone); }
+.stories__head { max-width: 640px; margin: 0 auto 26px; padding: 0 20px; }
+.stories__row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px max(20px, calc((100vw - var(--max)) / 2)) 22px; scrollbar-width: none; }
+.stories__row::-webkit-scrollbar { display: none; }
+.story { position: relative; flex: none; width: 168px; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--navy); cursor: pointer; scroll-snap-align: start; overflow: visible; border-radius: 14px; transition: transform .3s ease; }
+.story:hover { transform: translateY(-4px); }
+.story__media { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; }
+.story__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.story:hover .story__media img { transform: scale(1.06); }
+.story__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 14 28 / .1) 40%, rgb(6 14 28 / .75)); }
+.story__ring { position: absolute; inset: -4px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, var(--sky), var(--navy) 60%, #8fd3ff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.story__play { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: .7rem; padding-left: 2px; }
+.story__label { position: absolute; left: 12px; right: 12px; bottom: 14px; color: #fff; text-align: left; font-family: var(--f-title); font-weight: 600; font-size: 1.05rem; letter-spacing: .06em; line-height: 1.2; }
+.stories__follow { margin-top: 10px; }
+
+.sv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(4 10 20 / .96); overflow: hidden; }
+.sv[open] { display: grid; place-items: center; }
+.sv::backdrop { background: rgb(4 10 20 / .9); }
+.sv__card { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9)); max-height: 100dvh; background: #000; overflow: hidden; }
+@media (min-width: 700px) { .sv__card { height: min(92dvh, 860px); width: calc(min(92dvh, 860px) * 9 / 16); border-radius: 16px; box-shadow: 0 30px 80px rgb(0 0 0 / .6); } }
+.sv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv__bars { position: absolute; z-index: 3; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 4px; }
+.sv__bars span { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .35); overflow: hidden; }
+.sv__bars i { display: block; height: 100%; width: 0; background: #fff; }
+.sv__top { position: absolute; z-index: 3; top: calc(22px + env(safe-area-inset-top)); left: 12px; right: 8px; display: flex; align-items: center; gap: 10px; color: #fff; }
+.sv__avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--sky); flex: none; }
+.sv__avatar img { width: 100%; height: 100%; }
+.sv__who { display: flex; flex-direction: column; line-height: 1.15; font-size: .85rem; text-shadow: 0 1px 6px rgb(0 0 0 / .6); text-align: left; }
+.sv__who strong { font-family: var(--f-text); font-weight: 500; }
+.sv__who span { font-family: var(--f-title); font-style: italic; font-size: .95rem; opacity: .9; }
+.sv__x { margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.2rem; cursor: pointer; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+.sv__tap { position: absolute; z-index: 2; top: 70px; bottom: 90px; width: 40%; border: 0; background: transparent; cursor: pointer; }
+.sv__tap--prev { left: 0; } .sv__tap--next { right: 0; width: 60%; }
+.sv__cta { position: absolute; z-index: 3; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
+.sv::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 560px) { .story { width: 132px; } .story__label { font-size: .95rem; } }

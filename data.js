@@ -128,6 +128,20 @@ window.SITE = {
       itens: [["Imperial · Caneca", "2,00 € · 4,50 €"], ["Vinho da casa, jarro", "9,00 €"], ["Alvarinho", "22,00 €"], ["Douro tinto", "19,00 €"], ["Espumante Bairrada", "24,00 €"]]}
   ],
 
+  // ---- Histórias (excertos de 5 s dos reels do Instagram do cliente) ----
+  stories: [
+    ["s01-casa", { pt: "A nossa casa", en: "Our place", es: "Nuestra casa" }],
+    ["s02-cozinha", { pt: "Na cozinha", en: "In the kitchen", es: "En la cocina" }],
+    ["s03-presunto", { pt: "Presunto à faca", en: "Hand-carved ham", es: "Jamón a cuchillo" }],
+    ["s04-cozido", { pt: "Cozido", en: "Cozido", es: "Cozido" }],
+    ["s05-mesa", { pt: "À mesa", en: "At the table", es: "A la mesa" }],
+    ["s06-arroz", { pt: "Arroz de pato", en: "Duck rice", es: "Arroz de pato" }],
+    ["s07-petiscos", { pt: "Petiscos", en: "Small plates", es: "Para picar" }],
+    ["s08-domingo", { pt: "Domingo", en: "Sunday", es: "Domingo" }],
+    ["s09-sala", { pt: "A sala", en: "Dining room", es: "El salón" }],
+    ["s10-takeaway", { pt: "Takeaway", en: "Takeaway", es: "Para llevar" }]
+  ],
+
   galeria: [
     ["img/viveiro.webp", { pt: "O viveiro", en: "The tank", es: "El vivero" }],
     ["img/sala-entrada.webp", { pt: "A entrada", en: "Entrance", es: "La entrada" }],
