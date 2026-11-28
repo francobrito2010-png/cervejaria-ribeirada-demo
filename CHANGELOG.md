@@ -55,3 +55,6 @@
 ## v2.9 — 2026-11-28
 - Cabeçalho com onda e textura marinha (como o rodapé), com linha azul fina.
 - Nova secção "Histórias da Casa": 10 vídeos curtos (5 s) tirados dos reels do Instagram do cliente, em cartões verticais; visor estilo Instagram com barras de progresso, toque para avançar/recuar, deslizar para baixo para fechar e botão Reservar.
+
+## v3.0 — 2026-11-28
+- Mascote da casa (tubarão de peluche, recortado da publicação do Instagram) a espreitar pela borda do cartão "Menu da Ribeirada": aparece com um balão quando se chega à carta e, ao tocar, abana e diz outra frase (PT/EN/ES).

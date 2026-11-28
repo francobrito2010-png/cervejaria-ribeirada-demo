@@ -461,3 +461,23 @@ p { margin: 0 0 1.1em; }
 .sv__cta { position: absolute; z-index: 3; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
 .sv::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 @media (max-width: 560px) { .story { width: 132px; } .story__label { font-size: .95rem; } }
+
+/* ================= MASCOTE (tubarão de peluche) a espreitar na carta ================= */
+.mascot { position: absolute; right: 7%; bottom: 0; z-index: 3; width: 128px; pointer-events: none; }
+.mascot__peek { position: relative; height: 160px; overflow: hidden; pointer-events: auto; }
+.mascot__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; transform: translateY(66%); transition: transform .7s cubic-bezier(.34, 1.56, .64, 1); filter: drop-shadow(0 8px 14px rgb(20 42 79 / .3)); }
+.mascot__btn img { display: block; width: 100%; height: auto; }
+.mascot.up .mascot__btn { transform: translateY(14%) rotate(-5deg); }
+.mascot__btn:hover { transform: translateY(52%); }
+.mascot.up .mascot__btn:hover { transform: translateY(12%) rotate(4deg); }
+.mascot.wiggle .mascot__btn img { animation: wiggle .7s ease; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-10deg); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } }
+.mascot__bubble { position: absolute; right: 78%; bottom: 128px; margin: 0; padding: 9px 14px; min-width: 150px; max-width: 220px; background: #fff; color: var(--navy); border: 1px solid rgb(20 42 79 / .2); border-radius: 16px 16px 4px 16px; box-shadow: 0 10px 24px rgb(20 42 79 / .18); font-family: var(--f-title); font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: left; opacity: 0; transform: translateY(8px) scale(.92); transform-origin: bottom right; transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.mascot.up .mascot__bubble { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .mascot { right: 6%; width: 104px; }
+  .mascot__peek { height: 130px; }
+  .mascot__bubble { bottom: 104px; font-size: .92rem; min-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .mascot__btn { transition: none; } }
+@media (max-width: 900px) { .carta__cover { padding-bottom: 150px !important; } .mascot { right: 50%; transform: translateX(50%); } .mascot__bubble { right: auto; left: 78%; border-radius: 16px 16px 16px 4px; transform-origin: bottom left; } }
