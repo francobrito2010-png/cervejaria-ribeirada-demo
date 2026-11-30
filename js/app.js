@@ -93,16 +93,15 @@
   /* ---------- Como chegar: animação do percurso (toca só quando está à vista) ---------- */
   const rv = $("#rotaVid");
   if (rv) {
-    const isVert = () => matchMedia("(max-aspect-ratio: 4/5)").matches;
-    let vert = isVert();
-    const fit = () => { vert = isVert(); rv.poster = vert ? "img/rota-v.webp?v=1" : "img/rota-h.webp?v=1"; rv.closest(".rota").classList.toggle("rota--v", vert); };
-    fit();
+    const vert = matchMedia("(max-aspect-ratio: 4/5)").matches;
+    rv.poster = vert ? "img/rota-v.webp?v=1" : "img/rota-h.webp?v=1";
+    rv.closest(".rota").classList.toggle("rota--v", vert);
     $("#rotaBtn").href = S.mapaLink;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let loaded = false;
     const io2 = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => {
       if (en.isIntersecting) {
-        if (!loaded) { fit(); rv.src = vert ? "img/rota-v.mp4?v=1" : "img/rota-h.mp4?v=1"; loaded = true; }
+        if (!loaded) { rv.src = vert ? "img/rota-v.mp4?v=1" : "img/rota-h.mp4?v=1"; loaded = true; }
         if (!still) { rv.currentTime = 0; const p = rv.play(); if (p && p.catch) p.catch(() => {}); }
       } else if (loaded) rv.pause();
     }), { threshold: .45 }) : null;
