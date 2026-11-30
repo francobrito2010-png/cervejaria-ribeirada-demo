@@ -512,14 +512,3 @@ p { margin: 0 0 1.1em; }
   .hdr__acts .lang { left: 22px; }
 }
 @media (min-width: 901px) and (max-width: 1060px) { .hdr__cta { display: none; } }
-
-/* ===== v3.3 · Como chegar: animação do percurso ===== */
-.rota { padding: clamp(56px, 8vw, 100px) 20px clamp(52px, 7vw, 90px); text-align: center; color: #fff; background: radial-gradient(ellipse 60% 50% at 50% 0%, rgb(92 196 255 / .16), transparent 70%), var(--pat) 0 var(--py) / var(--pat-size) repeat, var(--navy); background-blend-mode: normal, multiply, normal; }
-.rota__head { max-width: 640px; margin: 0 auto 30px; }
-.rota__head .eyebrow { color: var(--sky); }
-.rota__head h2 { color: #fff; }
-.rota__head p { color: rgb(255 255 255 / .82); }
-.rota__frame { max-width: 1100px; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #e3e8ef; box-shadow: 0 30px 70px rgb(0 0 0 / .4), 0 0 0 1px rgb(92 196 255 / .25); aspect-ratio: 16 / 9; }
-.rota--v .rota__frame { max-width: 420px; aspect-ratio: 9 / 16; }
-.rota__vid { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rota__btn { margin-top: 30px; }
