@@ -481,3 +481,34 @@ p { margin: 0 0 1.1em; }
 }
 @media (prefers-reduced-motion: reduce) { .mascot__btn { transition: none; } }
 @media (max-width: 900px) { .carta__cover { padding-bottom: 150px !important; } .mascot { right: 50%; transform: translateX(50%); } .mascot__bubble { right: auto; left: 78%; border-radius: 16px 16px 16px 4px; transform-origin: bottom left; } }
+
+/* ===== v3.2 · cabeçalho desktop: menu maior, mais legível e mais afastado do logo ===== */
+@media (min-width: 901px) {
+  :root { --hdr: 96px; }
+  .hdr__logoimg { height: 78px; }
+  .hdr__nav { gap: 46px; }
+  .hdr__nav--l { padding-right: 52px; }
+  .hdr__nav--r { padding-left: 52px; }
+  .hdr__nav a { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.14rem; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .35); padding: 8px 0; }
+  .hdr__nav a:hover { border-bottom-color: var(--sky); }
+  /* idiomas à esquerda, Reservar à direita: o menu ganha espaço */
+  .hdr { padding: 0 40px; }
+  .hdr__acts { position: static; transform: none; grid-column: 3; grid-row: 1; justify-self: end; }
+  .hdr__acts .lang { display: flex; position: absolute; left: 40px; top: 50%; transform: translateY(-50%); }
+}
+@media (min-width: 901px) and (max-width: 1380px) {
+  .hdr__nav { gap: 34px; }
+  .hdr__nav--l { padding-right: 36px; }
+  .hdr__nav--r { padding-left: 36px; }
+  .hdr__nav a { font-size: 1.04rem; letter-spacing: .12em; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hdr__nav { gap: 24px; }
+  .hdr__nav--l { padding-right: 22px; }
+  .hdr__nav--r { padding-left: 22px; }
+  .hdr__nav a { font-size: .96rem; letter-spacing: .08em; }
+  .hdr__logoimg { height: 66px; }
+  .hdr { padding: 0 22px; }
+  .hdr__acts .lang { left: 22px; }
+}
+@media (min-width: 901px) and (max-width: 1060px) { .hdr__cta { display: none; } }
