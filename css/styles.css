@@ -540,3 +540,17 @@ img, video { -webkit-user-drag: none; }
 .map__replay { position: absolute; z-index: 4; right: 12px; top: 12px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: 600 .8rem/1 inherit; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 16px rgb(0 0 0 / .3); }
 .map__replay::before { content: "↻  "; }
 @media (max-width: 900px) { .map { min-height: 0; height: min(145vw, calc(100vh - 120px)); height: min(145vw, calc(100svh - 120px)); } }
+
+/* ===== v3.8 · vídeo do mapa inteiro (sem cortes) + som ===== */
+@media (min-width: 901px) {
+  .info { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  .map { min-height: 0; aspect-ratio: 16 / 9; margin: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0; border-radius: 18px; box-shadow: 0 24px 60px rgb(15 42 74 / .28); }
+}
+@media (max-width: 900px) {
+  .map { height: auto; aspect-ratio: 9 / 16; justify-self: center; margin: 0 auto 36px; border-radius: 18px; box-shadow: 0 20px 50px rgb(15 42 74 / .28);
+    width: min(calc(100% - 32px), calc((100vh - 130px) * .5625)); width: min(calc(100% - 32px), calc((100svh - 130px) * .5625)); }
+}
+.map__snd { position: absolute; z-index: 4; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 0; border-radius: 999px; background: rgb(15 42 74 / .86); color: #fff; font: 600 .78rem/1 inherit; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 16px rgb(0 0 0 / .3); }
+.map__snd .w, .map__snd.on .x { display: none; }
+.map__snd.on .w { display: inline; }
+.map--live .map__snd { display: none; }
