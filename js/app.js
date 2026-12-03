@@ -107,8 +107,8 @@
   /* Botão fixo "Reservar" no telemóvel: só depois do topo e escondido na secção de reservas */
   const fab = $("#fab");
   const onScroll = () => {
-    const r = $("#reservas").getBoundingClientRect();
-    fab.classList.toggle("hide", scrollY < innerHeight * .7 || (r.top < innerHeight && r.bottom > 0));
+    const r = $("#reservas").getBoundingClientRect(), m = $("#map").getBoundingClientRect();
+    fab.classList.toggle("hide", scrollY < innerHeight * .7 || (r.top < innerHeight && r.bottom > 0) || (m.top < innerHeight - 90 && m.bottom > 90));
   };
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll, { passive: true });
@@ -350,7 +350,9 @@
   /* Mapa: primeiro a animação do percurso; quando acaba, funde-se no Google Maps */
   const mapEl = $("#map"), mapVid = $("#mapVid"), mapGate = $("#mapGate"), mapRep = $("#mapReplay");
   const vert = () => mapEl.clientWidth / Math.max(1, mapEl.clientHeight) < 0.9;
-  mapVid.poster = vert() ? "img/rota-demo.webp?v=1" : "img/rota-demo-h.webp?v=1";
+  const vSuf = vert() ? "" : "-h";
+  mapVid.poster = `img/rota-demo${vSuf}.webp?v=2`;
+  mapEl.style.backgroundImage = `url("img/rota-demo${vSuf}-end.webp?v=2")`;
   let vidSet = false, started = false, live = false;
   const mkFrame = () => { const f = document.createElement("iframe"); f.src = S.mapa; f.title = "Mapa"; f.referrerPolicy = "no-referrer-when-downgrade"; f.addEventListener("load", () => { f.dataset.ok = "1"; }, { once: true }); mapEl.prepend(f); return f; };
   const loadMap = () => {
@@ -361,11 +363,11 @@
     if (f && f.dataset.ok) return go();
     if (!f) f = mkFrame();
     f.addEventListener("load", () => setTimeout(go, 300), { once: true });
-    setTimeout(go, 3000);
+    setTimeout(go, 15000);
   };
   const mapEnd = () => { if (store.get("cookies") === "sim") loadMap(); else { mapGate.hidden = false; mapRep.hidden = false; } };
   const playRoute = () => {
-    if (!vidSet) { mapVid.src = vert() ? "img/rota-demo.mp4?v=1" : "img/rota-demo-h.mp4?v=1"; vidSet = true; }
+    if (!vidSet) { mapVid.src = `img/rota-demo${vSuf}.mp4?v=2`; vidSet = true; }
     if (S.mapa && !$("#map iframe") && store.get("cookies") === "sim") mkFrame();
     started = true; live = false; mapEl.classList.remove("map--live"); mapGate.hidden = true; mapRep.hidden = true;
     mapVid.currentTime = 0; const p = mapVid.play(); if (p && p.catch) p.catch(mapEnd);
@@ -377,7 +379,7 @@
     if (en.isIntersecting) { if (!started) playRoute(); else if (!live && mapVid.paused && !mapVid.ended && mapGate.hidden) mapVid.play().catch(() => {}); }
     else if (!live && !mapVid.paused) mapVid.pause();
   }), { threshold: .4 }).observe(mapEl);
-  const decide = (yes) => { store.set("cookies", yes ? "sim" : "nao"); ck.hidden = true; if (yes && !mapGate.hidden) loadMap(); };
+  const decide = (yes) => { store.set("cookies", yes ? "sim" : "nao"); ck.hidden = true; if (yes) { if (!mapGate.hidden) loadMap(); else if (S.mapa && !$("#map iframe")) mkFrame(); } };
   $("#ckYes").addEventListener("click", () => decide(true));
   $("#ckNo").addEventListener("click", () => decide(false));
   $("#mapBtn")?.addEventListener("click", () => decide(true));
