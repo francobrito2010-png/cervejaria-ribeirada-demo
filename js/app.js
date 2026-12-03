@@ -23,7 +23,7 @@
       reviews: "críticas Google", h7: "Reservas", p7: "Escolha o dia e a hora. Ao fim de semana a sala enche — reserve com antecedência.", orCall: "Ou ligue-nos:",
       fDate: "Dia", fTime: "Hora", fPeople: "Pessoas", fName: "Nome", fNote: "Observações (opcional)", fNotePh: "Aniversário, cadeira de bebé, alergias…", fSend: "Pedir Reserva",
       h8: "Perguntas Frequentes", h9: "Visite-nos", showMap: "Ver Mapa", mapNote: "O mapa é do Google e só carrega se aceitar.", directions: "Como Chegar",
-      mascot: ["Bom apetite! 🦈", "Já viu os pratos do dia?", "Aos domingos há cozido!", "Reserve já a sua mesa 😉"], storT: "Histórias da Casa", storP: "Toque numa história e veja como é estar à mesa na Ribeirada.", storFollow: "Seguir no Instagram", ftC: "Contactos", ftV: "Visite-nos", ftR: "Reservas & Takeaway", ftTag: "Do viveiro para a mesa, em Odivelas, desde 2001.", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
+      mascot: ["Bom apetite! 🦈", "Já viu os pratos do dia?", "Aos domingos há cozido!", "Reserve já a sua mesa 😉"], storT: "Histórias da Casa", storP: "Toque numa história e veja como é estar à mesa na Ribeirada.", storFollow: "Seguir no Instagram", rotaK: "Como chegar", rotaT: "Do Metro à mesa", rotaP: "A 17 minutos a pé do Metro de Odivelas (Linha Amarela).", ftC: "Contactos", ftV: "Visite-nos", ftR: "Reservas & Takeaway", ftTag: "Do viveiro para a mesa, em Odivelas, desde 2001.", ftH: "Horário", ftI: "Informação", ftS: "Redes", ftP: "Privacidade e cookies", ftCk: "Preferências de cookies",
       ckTxt: "Usamos apenas armazenamento essencial. O mapa do Google só carrega se aceitar.", ckNo: "Recusar", ckYes: "Aceitar",
       openNow: "Aberto agora · até às 23:30", closedToday: "Hoje encerrado · abrimos amanhã às 12:00", opensAt: "Abre hoje às 12:00", closedNow: "Fechado agora · abre às 12:00",
       close: "Fechar", errDate: "Escolha um dia.", errClosed: "À quarta-feira estamos encerrados. Escolha outro dia.", errName: "Diga-nos o seu nome.", errPast: "Escolha um dia a partir de hoje.",
@@ -43,7 +43,7 @@
       reviews: "Google reviews", h7: "Bookings", p7: "Pick a day and time. Weekends fill up — book ahead.", orCall: "Or call us:",
       fDate: "Day", fTime: "Time", fPeople: "Guests", fName: "Name", fNote: "Notes (optional)", fNotePh: "Birthday, high chair, allergies…", fSend: "Request Booking",
       h8: "FAQ", h9: "Visit Us", showMap: "Show Map", mapNote: "The map is by Google and only loads if you accept.", directions: "Directions",
-      mascot: ["Enjoy your meal! 🦈", "Seen today's dishes?", "Cozido every Sunday!", "Book your table 😉"], storT: "Stories from the House", storP: "Tap a story and see what it feels like to eat at Ribeirada.", storFollow: "Follow on Instagram", ftC: "Contact", ftV: "Visit Us", ftR: "Bookings & Takeaway", ftTag: "From our tank to your table, in Odivelas, since 2001.", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
+      mascot: ["Enjoy your meal! 🦈", "Seen today's dishes?", "Cozido every Sunday!", "Book your table 😉"], storT: "Stories from the House", storP: "Tap a story and see what it feels like to eat at Ribeirada.", storFollow: "Follow on Instagram", rotaK: "Getting here", rotaT: "From the Metro to your table", rotaP: "A 17-minute walk from Odivelas Metro station (Yellow Line).", ftC: "Contact", ftV: "Visit Us", ftR: "Bookings & Takeaway", ftTag: "From our tank to your table, in Odivelas, since 2001.", ftH: "Opening Hours", ftI: "Information", ftS: "Social", ftP: "Privacy & cookies", ftCk: "Cookie preferences",
       ckTxt: "We only use essential storage. The Google map loads only if you accept.", ckNo: "Decline", ckYes: "Accept",
       openNow: "Open now · until 23:30", closedToday: "Closed today · we open tomorrow at 12:00", opensAt: "Opens today at 12:00", closedNow: "Closed now · opens at 12:00",
       close: "Close", errDate: "Pick a day.", errClosed: "We're closed on Wednesdays. Please pick another day.", errName: "Please tell us your name.", errPast: "Pick a day from today onwards.",
@@ -63,7 +63,7 @@
       reviews: "reseñas Google", h7: "Reservas", p7: "Elija día y hora. El fin de semana se llena — reserve con antelación.", orCall: "O llámenos:",
       fDate: "Día", fTime: "Hora", fPeople: "Personas", fName: "Nombre", fNote: "Observaciones (opcional)", fNotePh: "Cumpleaños, trona, alergias…", fSend: "Pedir Reserva",
       h8: "Preguntas Frecuentes", h9: "Visítenos", showMap: "Ver Mapa", mapNote: "El mapa es de Google y solo carga si acepta.", directions: "Cómo Llegar",
-      mascot: ["¡Buen provecho! 🦈", "¿Ya viste los platos del día?", "¡Los domingos hay cozido!", "Reserva tu mesa 😉"], storT: "Historias de la Casa", storP: "Toque una historia y vea cómo es sentarse a la mesa en Ribeirada.", storFollow: "Seguir en Instagram", ftC: "Contacto", ftV: "Visítenos", ftR: "Reservas y Takeaway", ftTag: "Del vivero a la mesa, en Odivelas, desde 2001.", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
+      mascot: ["¡Buen provecho! 🦈", "¿Ya viste los platos del día?", "¡Los domingos hay cozido!", "Reserva tu mesa 😉"], storT: "Historias de la Casa", storP: "Toque una historia y vea cómo es sentarse a la mesa en Ribeirada.", storFollow: "Seguir en Instagram", rotaK: "Cómo llegar", rotaT: "Del Metro a la mesa", rotaP: "A 17 minutos a pie del Metro de Odivelas (Línea Amarilla).", ftC: "Contacto", ftV: "Visítenos", ftR: "Reservas y Takeaway", ftTag: "Del vivero a la mesa, en Odivelas, desde 2001.", ftH: "Horario", ftI: "Información", ftS: "Redes", ftP: "Privacidad y cookies", ftCk: "Preferencias de cookies",
       ckTxt: "Solo usamos almacenamiento esencial. El mapa de Google solo carga si acepta.", ckNo: "Rechazar", ckYes: "Aceptar",
       openNow: "Abierto ahora · hasta las 23:30", closedToday: "Hoy cerrado · abrimos mañana a las 12:00", opensAt: "Abre hoy a las 12:00", closedNow: "Cerrado ahora · abre a las 12:00",
       close: "Cerrar", errDate: "Elija un día.", errClosed: "Los miércoles cerramos. Elija otro día.", errName: "Díganos su nombre.", errPast: "Elija un día a partir de hoy.",
@@ -89,6 +89,27 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); }
     else { const p = hv.play(); if (p && p.catch) p.catch(() => {}); }
   }
+
+  /* ---------- Como chegar: animação (demo com marca de água; toca só à vista) ---------- */
+  const rv = $("#rotaVid");
+  if (rv) {
+    $("#rotaBtn").href = S.mapaLink;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let loaded = false;
+    const load = () => { if (!loaded) { rv.src = "img/rota-demo.mp4?v=1"; loaded = true; } };
+    const io2 = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { load(); if (!still) { rv.currentTime = 0; const p = rv.play(); if (p && p.catch) p.catch(() => {}); } }
+      else if (loaded) rv.pause();
+    }), { threshold: .45 }) : null;
+    if (io2) io2.observe(rv); else { load(); rv.play && rv.play().catch(() => {}); }
+    $("#rotaFrame").addEventListener("click", () => { load(); rv.paused ? rv.play().catch(() => {}) : rv.pause(); });
+  }
+
+  /* ---------- Proteção da demonstração (© Franco Brito) ---------- */
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, video, .rota__frame")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.closest("img, video")) e.preventDefault(); });
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(e.key.toLowerCase())) e.preventDefault(); });
+  try { console.log("%c© 2026 Franco Brito — demonstração privada. Proibida a cópia ou recriação (incluindo com IA).", "font:600 13px sans-serif;color:#0f2a4a"); } catch (_) {}
 
   /* ---------- Menu móvel ---------- */
   const drawer = $("#drawer"), burger = $("#burger");
