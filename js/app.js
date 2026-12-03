@@ -370,10 +370,18 @@
     if (!vidSet) { mapVid.src = `img/rota-demo${vSuf}.mp4?v=2`; vidSet = true; }
     if (S.mapa && !$("#map iframe") && store.get("cookies") === "sim") mkFrame();
     started = true; live = false; mapEl.classList.remove("map--live"); mapGate.hidden = true; mapRep.hidden = true;
-    mapVid.currentTime = 0; const p = mapVid.play(); if (p && p.catch) p.catch(mapEnd);
+    mapVid.currentTime = 0; const p = mapVid.play(); if (p && p.catch) p.catch(() => {});
   };
   mapVid.addEventListener("ended", mapEnd);
   mapRep.addEventListener("click", playRoute);
+  /* Um toque: retoma o vídeo se estiver parado · dois toques: salta para o Google Maps */
+  let mapTap = 0;
+  $(".map__shield").addEventListener("click", () => {
+    const now = Date.now();
+    if (now - mapTap < 450) { mapTap = 0; if (!live) { mapVid.pause(); mapEnd(); } return; }
+    mapTap = now;
+    if (!started) playRoute(); else if (!live && mapVid.paused && !mapVid.ended) mapVid.play().catch(() => {});
+  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) mapEnd();
   else new IntersectionObserver((es) => es.forEach((en) => {
     if (en.isIntersecting) { if (!started) playRoute(); else if (!live && mapVid.paused && !mapVid.ended && mapGate.hidden) mapVid.play().catch(() => {}); }
