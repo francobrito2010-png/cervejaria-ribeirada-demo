@@ -90,23 +90,8 @@
     else { const p = hv.play(); if (p && p.catch) p.catch(() => {}); }
   }
 
-  /* ---------- Como chegar: animação (demo com marca de água; toca só à vista) ---------- */
-  const rv = $("#rotaVid");
-  if (rv) {
-    $("#rotaBtn").href = S.mapaLink;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let loaded = false;
-    const load = () => { if (!loaded) { rv.src = "img/rota-demo.mp4?v=1"; loaded = true; } };
-    const io2 = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) { load(); if (!still) { rv.currentTime = 0; const p = rv.play(); if (p && p.catch) p.catch(() => {}); } }
-      else if (loaded) rv.pause();
-    }), { threshold: .45 }) : null;
-    if (io2) io2.observe(rv); else { load(); rv.play && rv.play().catch(() => {}); }
-    $("#rotaFrame").addEventListener("click", () => { load(); rv.paused ? rv.play().catch(() => {}) : rv.pause(); });
-  }
-
   /* ---------- Proteção da demonstração (© Franco Brito) ---------- */
-  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, video, .rota__frame")) e.preventDefault(); });
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, video, .map__shield, .map__vid")) e.preventDefault(); });
   document.addEventListener("dragstart", (e) => { if (e.target.closest("img, video")) e.preventDefault(); });
   document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(e.key.toLowerCase())) e.preventDefault(); });
   try { console.log("%c© 2026 Franco Brito — demonstração privada. Proibida a cópia ou recriação (incluindo com IA).", "font:600 13px sans-serif;color:#0f2a4a"); } catch (_) {}
@@ -362,8 +347,37 @@
 
   /* ---------- Cookies + mapa só com consentimento ---------- */
   const ck = $("#cookies");
-  const loadMap = () => { if (!S.mapa || $("#map iframe")) return; $("#map").innerHTML = `<iframe src="${esc(S.mapa)}" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`; };
-  const decide = (yes) => { store.set("cookies", yes ? "sim" : "nao"); ck.hidden = true; if (yes) loadMap(); };
+  /* Mapa: primeiro a animação do percurso; quando acaba, funde-se no Google Maps */
+  const mapEl = $("#map"), mapVid = $("#mapVid"), mapGate = $("#mapGate"), mapRep = $("#mapReplay");
+  const vert = () => mapEl.clientWidth / Math.max(1, mapEl.clientHeight) < 0.9;
+  mapVid.poster = vert() ? "img/rota-demo.webp?v=1" : "img/rota-demo-h.webp?v=1";
+  let vidSet = false, started = false, live = false;
+  const mkFrame = () => { const f = document.createElement("iframe"); f.src = S.mapa; f.title = "Mapa"; f.referrerPolicy = "no-referrer-when-downgrade"; f.addEventListener("load", () => { f.dataset.ok = "1"; }, { once: true }); mapEl.prepend(f); return f; };
+  const loadMap = () => {
+    if (!S.mapa) return;
+    let f = $("#map iframe");
+    const go = () => { if (live) return; live = true; mapEl.classList.add("map--live"); mapRep.hidden = false; mapVid.pause(); };
+    mapGate.hidden = true;
+    if (f && f.dataset.ok) return go();
+    if (!f) f = mkFrame();
+    f.addEventListener("load", () => setTimeout(go, 300), { once: true });
+    setTimeout(go, 3000);
+  };
+  const mapEnd = () => { if (store.get("cookies") === "sim") loadMap(); else { mapGate.hidden = false; mapRep.hidden = false; } };
+  const playRoute = () => {
+    if (!vidSet) { mapVid.src = vert() ? "img/rota-demo.mp4?v=1" : "img/rota-demo-h.mp4?v=1"; vidSet = true; }
+    if (S.mapa && !$("#map iframe") && store.get("cookies") === "sim") mkFrame();
+    started = true; live = false; mapEl.classList.remove("map--live"); mapGate.hidden = true; mapRep.hidden = true;
+    mapVid.currentTime = 0; const p = mapVid.play(); if (p && p.catch) p.catch(mapEnd);
+  };
+  mapVid.addEventListener("ended", mapEnd);
+  mapRep.addEventListener("click", playRoute);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) mapEnd();
+  else new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { if (!started) playRoute(); else if (!live && mapVid.paused && !mapVid.ended && mapGate.hidden) mapVid.play().catch(() => {}); }
+    else if (!live && !mapVid.paused) mapVid.pause();
+  }), { threshold: .4 }).observe(mapEl);
+  const decide = (yes) => { store.set("cookies", yes ? "sim" : "nao"); ck.hidden = true; if (yes && !mapGate.hidden) loadMap(); };
   $("#ckYes").addEventListener("click", () => decide(true));
   $("#ckNo").addEventListener("click", () => decide(false));
   $("#mapBtn")?.addEventListener("click", () => decide(true));
@@ -380,5 +394,5 @@
   restartQ();
   onScroll();
   const prev = store.get("cookies");
-  if (prev === "sim") loadMap(); else if (!prev) ck.hidden = false;
+  if (!prev) ck.hidden = false;
 })();
